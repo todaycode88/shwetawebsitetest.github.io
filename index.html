@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milan Sales India - Price List 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a7f37;
+            --primary-dark: #0d5c28;
+            --primary-light: #2da44e;
+            --accent: #54aeff;
+            --bg-dark: #0d1117;
+            --bg-card: #161b22;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --border: #30363d;
+            --gold: #d4a853;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Animated background */
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(26, 127, 55, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(84, 174, 255, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 30% at 50% 90%, rgba(212, 168, 83, 0.1) 0%, transparent 50%);
+            animation: meshMove 20s ease-in-out infinite;
+        }
+
+        @keyframes meshMove {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(2deg); }
+        }
+
+        /* Grid pattern overlay */
+        .grid-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: 1;
+            background-image: 
+                linear-gradient(rgba(26, 127, 55, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(26, 127, 55, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            pointer-events: none;
+        }
+
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Logo styling */
+        .logo-container {
+            position: relative;
+        }
+
+        .logo-container::before,
+        .logo-container::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--primary-light), var(--primary), transparent);
+            animation: lineGlow 3s ease-in-out infinite;
+        }
+
+        .logo-container::before { top: 0; }
+        .logo-container::after { bottom: 0; }
+
+        @keyframes lineGlow {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Header animation */
+        .header-reveal {
+            animation: headerSlide 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+
+        @keyframes headerSlide {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Table styles */
+        .price-table {
+            border-collapse: separate;
+            border-spacing: 0;
+            width: 100%;
+        }
+
+        .price-table thead th {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.75rem;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .price-table thead th:first-child {
+            border-radius: 12px 0 0 0;
+        }
+
+        .price-table thead th:last-child {
+            border-radius: 0 12px 0 0;
+        }
+
+        .price-table tbody tr {
+            transition: all 0.3s ease;
+            animation: rowFade 0.5s ease forwards;
+            opacity: 0;
+        }
+
+        .price-table tbody tr:nth-child(odd) {
+            background: rgba(22, 27, 34, 0.6);
+        }
+
+        .price-table tbody tr:nth-child(even) {
+            background: rgba(13, 17, 23, 0.8);
+        }
+
+        .price-table tbody tr:hover {
+            background: rgba(26, 127, 55, 0.15);
+            transform: translateX(4px);
+            box-shadow: inset 4px 0 0 var(--primary);
+        }
+
+        .price-table tbody tr.category-header {
+            background: linear-gradient(90deg, rgba(26, 127, 55, 0.3) 0%, rgba(22, 27, 34, 0.9) 100%);
+        }
+
+        .price-table tbody tr.category-header:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .price-table tbody td {
+            padding: 1rem 1.25rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+
+        .price-table tbody tr:last-child td:first-child {
+            border-radius: 0 0 0 12px;
+        }
+
+        .price-table tbody tr:last-child td:last-child {
+            border-radius: 0 0 12px 0;
+        }
+
+        @keyframes rowFade {
+            to { opacity: 1; }
+        }
+
+        /* Staggered animation delay */
+        .price-table tbody tr:nth-child(1) { animation-delay: 0.1s; }
+        .price-table tbody tr:nth-child(2) { animation-delay: 0.15s; }
+        .price-table tbody tr:nth-child(3) { animation-delay: 0.2s; }
+        .price-table tbody tr:nth-child(4) { animation-delay: 0.25s; }
+        .price-table tbody tr:nth-child(5) { animation-delay: 0.3s; }
+        .price-table tbody tr:nth-child(6) { animation-delay: 0.35s; }
+        .price-table tbody tr:nth-child(7) { animation-delay: 0.4s; }
+        .price-table tbody tr:nth-child(8) { animation-delay: 0.45s; }
+        .price-table tbody tr:nth-child(9) { animation-delay: 0.5s; }
+        .price-table tbody tr:nth-child(10) { animation-delay: 0.55s; }
+
+        /* Price styling */
+        .price-value {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--gold);
+            position: relative;
+        }
+
+        .price-value::before {
+            content: '₹';
+            font-family: 'Inter', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-right: 2px;
+            opacity: 0.8;
+        }
+
+        /* Code badge */
+        .code-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.35rem 0.75rem;
+            background: rgba(84, 174, 255, 0.1);
+            border: 1px solid rgba(84, 174, 255, 0.3);
+            border-radius: 6px;
+            font-family: 'SF Mono', 'Consolas', monospace;
+            font-size: 0.8rem;
+            color: var(--accent);
+            transition: all 0.3s ease;
+        }
+
+        .code-badge:hover {
+            background: rgba(84, 174, 255, 0.2);
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        /* Description tooltip */
+        .description-cell {
+            max-width: 320px;
+            position: relative;
+        }
+
+        .description-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .description-text:hover {
+            -webkit-line-clamp: unset;
+            color: var(--text-primary);
+        }
+
+        .description-text.expanded {
+            -webkit-line-clamp: unset;
+        }
+
+        /* Length badge */
+        .length-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 50px;
+            padding: 0.35rem 0.75rem;
+            background: linear-gradient(135deg, rgba(26, 127, 55, 0.2) 0%, rgba(26, 127, 55, 0.1) 100%);
+            border: 1px solid rgba(26, 127, 55, 0.4);
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary-light);
+        }
+
+        /* Category pill */
+        .category-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: white;
+            box-shadow: 0 4px 15px rgba(26, 127, 55, 0.3);
+        }
+
+        /* Search input */
+        .search-input {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            width: 100%;
+            max-width: 400px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 127, 55, 0.2);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        /* Export button */
+        .export-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(26, 127, 55, 0.3);
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(26, 127, 55, 0.4);
+        }
+
+        .export-btn:active {
+            transform: translateY(0);
+        }
+
+        .export-btn.secondary {
+            background: rgba(22, 27, 34, 0.8);
+            border: 1px solid var(--border);
+            box-shadow: none;
+        }
+
+        .export-btn.secondary:hover {
+            border-color: var(--primary);
+            background: rgba(26, 127, 55, 0.1);
+        }
+
+        /* Stats cards */
+        .stat-card {
+            background: linear-gradient(135deg, rgba(22, 27, 34, 0.9) 0%, rgba(13, 17, 23, 0.9) 100%);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--gold), var(--primary));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-card:hover::before {
+            opacity: 1;
+        }
+
+        .stat-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 5;
+            opacity: 0.4;
+            animation: particleFloat 15s ease-in-out infinite;
+        }
+
+        @keyframes particleFloat {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0.4; }
+            25% { transform: translateY(-100px) translateX(50px); opacity: 0.6; }
+            50% { transform: translateY(-50px) translateX(-30px); opacity: 0.3; }
+            75% { transform: translateY(-150px) translateX(20px); opacity: 0.5; }
+        }
+
+        /* Watermark for export */
+        .watermark {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            opacity: 0.3;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .price-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .description-cell {
+                max-width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stat-value {
+                font-size: 1.8rem;
+            }
+            
+            .price-table thead th,
+            .price-table tbody td {
+                padding: 0.75rem 1rem;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary);
+        }
+
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            padding: 1rem 1.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 12px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 10px 40px rgba(26, 127, 55, 0.4);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Loading overlay */
+        .loading-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 17, 23, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 3px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Background effects -->
+    <div class="bg-mesh"></div>
+    <div class="grid-pattern"></div>
+
+    <!-- Floating particles -->
+    <div class="particle" style="top: 20%; left: 10%;"></div>
+    <div class="particle" style="top: 60%; left: 85%; animation-delay: -3s;"></div>
+    <div class="particle" style="top: 80%; left: 20%; animation-delay: -7s;"></div>
+    <div class="particle" style="top: 30%; left: 70%; animation-delay: -5s;"></div>
+    <div class="particle" style="top: 50%; left: 50%; animation-delay: -10s;"></div>
+
+    <div class="content-wrapper">
+        <!-- Header -->
+        <header class="header-reveal py-8 px-4 md:px-8 border-b border-[var(--border)]">
+            <div class="max-w-7xl mx-auto">
+                <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+                    <!-- Logo section -->
+                    <div class="flex items-center gap-6">
+                        <div class="logo-container py-4 px-2">
+                            <img src="https://z-cdn-media.chatglm.cn/files/b8b17f73-ce8c-4f75-ab80-d329b10ee2b7.png?auth_key=1875724658-eed64b2bb2f54a70a2d40c1dab7f1278-0-27c88daacab983e7ec2066f9792c007c" alt="Milan Sales India" class="h-16 md:h-20 object-contain">
+                        </div>
+                        <div class="hidden md:block">
+                            <h1 class="font-display text-2xl md:text-3xl font-bold text-white">Milan Sales India</h1>
+                            <p class="text-[var(--text-secondary)] text-sm">Premium Cable Solutions</p>
+                        </div>
+                    </div>
+
+                    <!-- Title -->
+                    <div class="text-center lg:text-right">
+                        <h2 class="font-display text-3xl md:text-4xl font-bold">
+                            <span class="text-white">Price List</span>
+                            <span class="text-[var(--gold)]"> 2026</span>
+                        </h2>
+                        <p class="text-[var(--text-secondary)] mt-1">Dealer Price (Exclusive of GST)</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main content -->
+        <main class="px-4 md:px-8 py-8">
+            <div class="max-w-7xl mx-auto" id="exportArea">
+                <!-- Stats section -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                    <div class="stat-card">
+                        <p class="text-[var(--text-secondary)] text-sm uppercase tracking-wider mb-2">Total Products</p>
+                        <p class="stat-value" id="totalProducts">31</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-[var(--text-secondary)] text-sm uppercase tracking-wider mb-2">Categories</p>
+                        <p class="stat-value">5</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-[var(--text-secondary)] text-sm uppercase tracking-wider mb-2">Price Range</p>
+                        <p class="stat-value text-xl">₹85 - ₹95,500</p>
+                    </div>
+                    <div class="stat-card">
+                        <p class="text-[var(--text-secondary)] text-sm uppercase tracking-wider mb-2">Valid Until</p>
+                        <p class="stat-value text-xl">Dec 2026</p>
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 mb-8">
+                    <!-- Search -->
+                    <div class="relative">
+                        <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-[var(--text-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" id="searchInput" class="search-input" placeholder="Search products, codes...">
+                    </div>
+
+                    <!-- Category filter -->
+                    <div class="flex flex-wrap gap-2">
+                        <button class="category-filter-btn active px-4 py-2 rounded-lg bg-[var(--primary)] text-white text-sm font-medium transition-all hover:bg-[var(--primary-dark)]" data-category="all">All Products</button>
+                        <button class="category-filter-btn px-4 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text-secondary)] text-sm font-medium transition-all hover:border-[var(--primary)] hover:text-white" data-category="usb">USB Cables</button>
+                        <button class="category-filter-btn px-4 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text-secondary)] text-sm font-medium transition-all hover:border-[var(--primary)] hover:text-white" data-category="hdmi">HDMI Cables</button>
+                        <button class="category-filter-btn px-4 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text-secondary)] text-sm font-medium transition-all hover:border-[var(--primary)] hover:text-white" data-category="displayport">DisplayPort</button>
+                        <button class="category-filter-btn px-4 py-2 rounded-lg bg-[var(--bg-card)] border border-[var(--border)] text-[var(--text-secondary)] text-sm font-medium transition-all hover:border-[var(--primary)] hover:text-white" data-category="optical">Optical</button>
+                    </div>
+                </div>
+
+                <!-- Table container -->
+                <div class="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--bg-card)]/50 backdrop-blur-sm">
+                    <div class="overflow-x-auto">
+                        <table class="price-table" id="priceTable">
+                            <thead>
+                                <tr>
+                                    <th class="w-12">#</th>
+                                    <th>Item</th>
+                                    <th>Code</th>
+                                    <th>Description</th>
+                                    <th class="text-center">Length</th>
+                                    <th class="text-right">Dealer Price</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tableBody">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Footer info -->
+                <div class="mt-8 p-6 rounded-2xl bg-[var(--bg-card)]/50 border border-[var(--border)]">
+                    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="font-display text-xl font-semibold text-white mb-2">Terms and Conditions</h3>
+                            <ul class="text-[var(--text-secondary)] text-sm space-y-1">
+                                <li>Prices are exclusive of applicable GST</li>
+                                <li>Prices are subject to change without prior notice</li>
+                                <li>Minimum order quantities may apply</li>
+                                <li>All products come with manufacturer warranty</li>
+                            </ul>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[var(--text-secondary)] text-sm">For inquiries contact:</p>
+                            <p class="text-white font-semibold">info@milansalesindia.com</p>
+                            <p class="text-[var(--primary-light)]">www.milansalesindia.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Export buttons -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4 mt-8 pb-8">
+                <button class="export-btn" id="exportImageBtn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                    </svg>
+                    Export as Image
+                </button>
+                <button class="export-btn secondary" id="printBtn">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                    </svg>
+                    Print Price List
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast notification -->
+    <div class="toast" id="toast">Image exported successfully!</div>
+
+    <script>
+        // Product data
+        const products = [
+            { head: 0, item: "8K USB 3.2 C to C AOC", code: "SUCC-3202-008", description: "Up to 8K/60Hz UHD resolution; Up to USB3.2 10Gbps data rate; Up to 60W Power Delivery @15m; Type-C to Type-C, backward supporting USB 3.0/2.0/1.1", length: 8, price: 11000, category: "usb" },
+            { head: 1, item: "USB3.2 C to C AOC", code: "SUCC-3201-005", description: "USB 3.2, type-C to C; Bandwidth: 10Gbps, USB 3.0 for 5Gbps; Fast Charging: 60W; Connector: Zinc-alloy, gold-plated", length: 5, price: 5700, category: "usb" },
+            { head: 2, item: "DisplayPort AOC", code: "SDPC-2101-008", description: "Connections: DP2.1 to DP2.1, backwards compatible: DP 1.4/1.2; Resolution up to: 8K (60Hz), 4K (144Hz), 2K (240Hz); HDR10, HDCP 2.2/1.4, 3D, EDID, Adaptive Sync, DSC, HBR3; Bandwidth: 54 Gbps", length: 8, price: 6000, category: "displayport" },
+            { head: 3, item: "DisplayPort AOC (Armored)", code: "SDPC-K2101-008", description: "Armored version with reinforced protection for demanding environments", length: 8, price: 7500, category: "displayport" },
+            { head: 4, item: "4K HDMI AOC Cable", code: "SHDC-2002-002", description: "Connections: HDMI AM to HDMI AM; Resolution up to: 4K/2K (60 Hz); HDR10, HLG, HDCP 2.2, 3D, EDID, HEC, CEC, ARC; Bandwidth: 18 Gbps", length: 2, price: 2180, category: "hdmi" },
+            { head: 5, item: "4K HDMI AOC Cable", code: "HDC-2002-003", description: "4K HDMI AOC Cable", length: 3, price: 2280, category: "hdmi" },
+            { head: 6, item: "4K HDMI AOC Cable", code: "HDC-2002-005", description: "4K HDMI AOC Cable", length: 5, price: 2450, category: "hdmi" },
+            { head: 7, item: "4K HDMI AOC Cable", code: "HDC-2002-008", description: "4K HDMI AOC Cable", length: 8, price: 2800, category: "hdmi" },
+            { head: 8, item: "4K HDMI AOC Cable", code: "HDC-2002-010", description: "4K HDMI AOC Cable", length: 10, price: 3100, category: "hdmi" },
+            { head: 9, item: "4K HDMI AOC Cable", code: "HDC-2002-013", description: "4K HDMI AOC Cable", length: 13, price: 3500, category: "hdmi" },
+            { head: 10, item: "4K HDMI AOC Cable", code: "HDC-2002-015", description: "4K HDMI AOC Cable", length: 15, price: 3900, category: "hdmi" },
+            { head: 11, item: "4K HDMI AOC Cable", code: "HDC-2002-020", description: "4K HDMI AOC Cable", length: 20, price: 4500, category: "hdmi" },
+            { head: 12, item: "8K HDMI AOC Cable", code: "HDC-2101-005", description: "Connections: HDMI AM to HDMI AM; Resolution: 8K@60Hz, 4K@144Hz, 2K@240Hz; HDR10, HLG, HDCP 2.3; Bandwidth up to: 48 Gbps", length: 5, price: 3700, category: "hdmi" },
+            { head: 13, item: "8K HDMI AOC Cable", code: "HDC-2102-003", description: "Connections: HDMI AM to HDMI AM; 8K@60Hz, 4K@144Hz, 2K@240Hz; Uncompressed HDMI 2.1 up to 48 Gbps", length: 3, price: 3080, category: "hdmi" },
+            { head: 14, item: "8K HDMI Detachable Cable", code: "HDC-2103-005", description: "Connections: HDMI A to Detachable HDMI A; Resolution: 8K(60Hz), 4K (144 Hz); Uncompressed HDMI 2.1 up to 48 Gbps", length: 5, price: 5000, category: "hdmi" },
+            { head: 15, item: "8K HDMI AOC Cable (LED)", code: "HDC-2104-005", description: "Detachable HDMI A to HDMI A with LED Indicator; Resolution: 8K(60Hz), 4K (144 Hz); Uncompressed HDMI 2.1 up to 48 Gbps", length: 5, price: 5200, category: "hdmi" },
+            { head: 16, item: "8K HDMI AOC Cable", code: "HDC-2105-002", description: "Connections: HDMI A to HDMI A; Resolution: 8K(60Hz), 4K (144 Hz); Uncompressed HDMI 2.1 up to 48 Gbps", length: 2, price: 2350, category: "hdmi" },
+            { head: 17, item: "8K HDMI AOC Cable", code: "HDC-2105-003", description: "8K HDMI AOC Cable", length: 3, price: 2500, category: "hdmi" },
+            { head: 18, item: "8K HDMI AOC Cable", code: "HDC-2105-005", description: "8K HDMI AOC Cable", length: 5, price: 3000, category: "hdmi" },
+            { head: 19, item: "8K HDMI AOC Cable", code: "HDC-2105-008", description: "8K HDMI AOC Cable", length: 8, price: 3400, category: "hdmi" },
+            { head: 20, item: "8K HDMI AOC Cable", code: "HDC-2105-010", description: "8K HDMI AOC Cable", length: 10, price: 4000, category: "hdmi" },
+            { head: 21, item: "8K HDMI AOC Cable", code: "HDC-2105-013", description: "8K HDMI AOC Cable", length: 13, price: 4350, category: "hdmi" },
+            { head: 22, item: "8K HDMI AOC Cable", code: "HDC-2105-015", description: "8K HDMI AOC Cable", length: 15, price: 4200, category: "hdmi" },
+            { head: 23, item: "8K HDMI AOC Cable", code: "HDC-2105-020", description: "8K HDMI AOC Cable", length: 20, price: 5000, category: "hdmi" },
+            { head: 24, item: "USB C to HDMI Cable", code: "CZH-2101-005", description: "Connections: USB C to HDMI A; Resolution: 8K(60Hz), 4K (144 Hz); Uncompressed HDMI 2.1 up to 32.4 Gbps", length: 5, price: 4500, category: "hdmi" },
+            { head: 25, item: "8K HDMI Armored Cable", code: "HDC-K2101-005", description: "Connections: HDMI A to HDMI A; Resolution: 8K(60Hz); Reinforced: Aramid fiber (Kevlar); Armour: Stainless steel", length: 5, price: 5000, category: "hdmi" },
+            { head: 26, item: "8K HDMI Armored (Locking)", code: "HDC-K2102-005", description: "8K HDMI Armored Cable with screw locking mechanism", length: 5, price: 5500, category: "hdmi" },
+            { head: 27, item: "Detachable 8K Pure Fiber HDMI Extension", code: "PHC-2102-010", description: "HDMI 2.1 to MPO Cable; No RFI/EMI, Zero latency; Resolution: 8K(60Hz); Supports DSC 4K@240Hz; Dolby Atmos, THX, TRUE HD compatible", length: 10, price: 20500, category: "hdmi" },
+            { head: 28, item: "Detachable 8K HDMI Extension (Drum)", code: "PHD-K2104-050", description: "With Roxtone drum; Professional grade extension solution", length: 50, price: 95500, category: "hdmi" },
+            { head: 29, item: "Optical Audio Cable", code: "OTC-002-0.5", description: "Connector: Toslink Male; Core Material: 1.0mm PMMA; Cable: 4.0 mm, Black, PVC", length: 0.5, price: 85, category: "optical" },
+            { head: 30, item: "Optical Audio Cable", code: "OTC-002-1.5", description: "Connector: Toslink Male; Core Material: 1.0mm PMMA; Cable: 4.0 mm, Black, PVC", length: 1.5, price: 120, category: "optical" },
+            { head: 31, item: "Optical Audio Cable (Premium)", code: "OTC-003-003", description: "Connector: Toslink Male; Core Material: 1.0mm PMMA; Cable: 6.0 mm, Grey, Nylon Weaving; Plug: Plastic Injection + Aluminum Alloy", length: 3, price: 1000, category: "optical" }
+        ];
+
+        // DOM elements
+        const tableBody = document.getElementById('tableBody');
+        const searchInput = document.getElementById('searchInput');
+        const categoryBtns = document.querySelectorAll('.category-filter-btn');
+        const exportImageBtn = document.getElementById('exportImageBtn');
+        const printBtn = document.getElementById('printBtn');
+        const toast = document.getElementById('toast');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+
+        let currentCategory = 'all';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                loadingOverlay.classList.add('hidden');
+            }, 800);
+            renderTable(products);
+        });
+
+        // Render table
+        function renderTable(data) {
+            tableBody.innerHTML = '';
+            
+            data.forEach((product, index) => {
+                const row = document.createElement('tr');
+                row.style.animationDelay = `${index * 0.05}s`;
+                
+                row.innerHTML = `
+                    <td class="text-[var(--text-secondary)] font-mono text-sm">${product.head}</td>
+                    <td>
+                        <div class="font-semibold text-white">${product.item}</div>
+                    </td>
+                    <td>
+                        <span class="code-badge">${product.code}</span>
+                    </td>
+                    <td class="description-cell">
+                        <div class="description-text">${product.description}</div>
+                    </td>
+                    <td class="text-center">
+                        <span class="length-badge">${product.length}M</span>
+                    </td>
+                    <td class="text-right">
+                        <span class="price-value">${product.price.toLocaleString('en-IN')}</span>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+
+            // Add row hover interaction
+            document.querySelectorAll('.description-text').forEach(el => {
+                el.addEventListener('click', () => {
+                    el.classList.toggle('expanded');
+                });
+            });
+        }
+
+        // Search functionality
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            let filtered = products;
+            
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(p => p.category === currentCategory);
+            }
+            
+            if (query) {
+                filtered = filtered.filter(p => 
+                    p.item.toLowerCase().includes(query) ||
+                    p.code.toLowerCase().includes(query) ||
+                    p.description.toLowerCase().includes(query)
+                );
+            }
+            
+            renderTable(filtered);
+        });
+
+        // Category filter
+        categoryBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                categoryBtns.forEach(b => {
+                    b.classList.remove('active', 'bg-[var(--primary)]', 'text-white');
+                    b.classList.add('bg-[var(--bg-card)]', 'text-[var(--text-secondary)]');
+                });
+                btn.classList.add('active', 'bg-[var(--primary)]', 'text-white');
+                btn.classList.remove('bg-[var(--bg-card)]', 'text-[var(--text-secondary)]');
+                
+                currentCategory = btn.dataset.category;
+                
+                let filtered = products;
+                if (currentCategory !== 'all') {
+                    filtered = products.filter(p => p.category === currentCategory);
+                }
+                
+                const query = searchInput.value.toLowerCase();
+                if (query) {
+                    filtered = filtered.filter(p => 
+                        p.item.toLowerCase().includes(query) ||
+                        p.code.toLowerCase().includes(query) ||
+                        p.description.toLowerCase().includes(query)
+                    );
+                }
+                
+                renderTable(filtered);
+            });
+        });
+
+        // Export as image
+        exportImageBtn.addEventListener('click', async () => {
+            exportImageBtn.disabled = true;
+            exportImageBtn.innerHTML = `
+                <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Exporting...
+            `;
+
+            try {
+                const exportArea = document.getElementById('exportArea');
+                const canvas = await html2canvas(exportArea, {
+                    backgroundColor: '#0d1117',
+                    scale: 2,
+                    useCORS: true,
+                    logging: false
+                });
+
+                // Add watermark
+                const ctx = canvas.getContext('2d');
+                ctx.font = '14px Inter';
+                ctx.fillStyle = 'rgba(139, 148, 158, 0.3)';
+                ctx.fillText('Milan Sales India - Price List 2026', 20, canvas.height - 20);
+
+                // Download
+                const link = document.createElement('a');
+                link.download = 'Milan-Sales-Price-List-2026.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                showToast('Price list exported as image!');
+            } catch (err) {
+                showToast('Export failed. Please try again.');
+            }
+
+            exportImageBtn.disabled = false;
+            exportImageBtn.innerHTML = `
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                </svg>
+                Export as Image
+            `;
+        });
+
+        // Print functionality
+        printBtn.addEventListener('click', () => {
+            window.print();
+        });
+
+        // Toast notification
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+            observer.observe(card);
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && !e.ctrlKey && !e.metaKey) {
+                e.preventDefault();
+                searchInput.focus();
+            }
+            if (e.key === 'Escape') {
+                searchInput.blur();
+            }
+        });
+    </script>
+</body>
+</html>
